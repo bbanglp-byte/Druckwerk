@@ -1,6 +1,6 @@
 // Druckwerk CAD – Offline-Speicher
 // Seite (index.html) immer zuerst frisch aus dem Netz, nur offline aus dem Speicher.
-const CACHE = 'druckwerk-cad-v10';
+const CACHE = 'druckwerk-cad-v11';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })).then((r) => (r.ok ? c.put(f, r) : null)).catch(() => null)))).then(() => self.skipWaiting()));
